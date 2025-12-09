@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Flashcards - Droit constitutionnel</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f9; text-align: center; }
+    .card { background: white; border: 1px solid #ccc; padding: 20px; margin: 20px auto; width: 300px; border-radius: 8px; }
+    button { margin: 10px; padding: 10px 15px; border: none; background: #007BFF; color: white; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <h1>Flashcards - Notion d'État</h1>
+  
+  <div id="flashcards"></div>
+  
+  <button onclick="addFlashcard()">Ajouter une flashcard</button>
+  
+  <script>
+    const flashcards = [
+      { question: "Quels sont les trois éléments constitutifs de l'État ?", answer: "Territoire, population, organisation politique et juridique" },
+      { question: "Selon Kelsen, comment définir l'État ?", answer: "Comme un ordre juridique spécifique" }
+    ];
+    
+    function displayFlashcards() {
+      const container = document.getElementById("flashcards");
+      container.innerHTML = "";
+      flashcards.forEach((card, index) => {
+        container.innerHTML += `
+          <div class="card">
+            <p><strong>Q${index+1}:</strong> ${card.question}</p>
+            <p><em>Réponse:</em> ${card.answer}</p>
+          </div>
+        `;
+      });
+    }
+    
+    function addFlashcard() {
+      const question = prompt("Entrez la question :");
+      const answer = prompt("Entrez la réponse :");
+      if(question && answer) {
+        flashcards.push({ question, answer });
+        displayFlashcards();
+      }
+    }
+    
+    displayFlashcards();
+  </script>
+</body>
+</html>
